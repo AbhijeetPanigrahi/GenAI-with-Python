@@ -1,0 +1,28 @@
+- LangGraph is a framework built on top of LangChain that lets you build stateful AI workflows as graphs.
+
+    Instead of writing everything in nested if-else statements, you define:
+
+    Nodes → actions (simple functions in code)
+    Edges → how to move between actions
+    Conditional Edges -> either do this or that according to the condition
+
+    Think of it like creating a flowchart.
+
+    States -> LangGraph stores everything in one shared object called State.
+    Every node receives (state) and returns (updated state)
+
+- LangGraph Official Course: https://academy.langchain.com/courses/intro-to-langgraph
+
+- Installation
+    Go to LangGraph Docs: pip install -U langgraph 
+
+- Refer \langgraph_learn\chat.py
+--- Here we first defined the States
+--- Then we defined Nodes and Functions
+--- Next connect Nodes with Edges
+--- Now Testing and Debugging the LangGraph AI workflow
+--- Integrate AI LLM into LangGraph
+
+
+- Refer \langgraph_learn\chat_2.py
+--- Implemented Conditional Edge here

@@ -1,0 +1,286 @@
+- What is Docker? What real-world problem it solves?
+
+- why virtualization is not the optimized solution to solve the problem? why dockerization is the best?
+
+- What is Docker Engine? What are Docker Containers? What are Docker images? What to do with this images?
+
+- Any downside in using Docker?
+
+- Examples
+
+
+
+
+
+Real-world Problem Docker Solves
+
+Imagine you build a Python project.
+
+It works perfectly on your laptop.
+
+You send it to another developer.
+
+They run it and get:
+
+ModuleNotFoundError
+
+Or
+
+Python version mismatch
+
+Or
+
+Works on my machine.
+
+This is one of the biggest software development problems.
+
+Before Docker
+
+Every developer had different
+
+Operating System
+Python version
+Node version
+Libraries
+Environment Variables
+Database version
+
+Result:
+
+Application behaves differently everywhere.
+
+Deployment became painful.
+
+Docker Solution
+
+Docker packages everything together.
+
+Application
++ Dependencies
++ Runtime
++ Libraries
++ Configurations
+
+↓
+
+Docker Container
+
+Now everyone runs the exact same environment.
+
+Developer Laptop ✔
+
+QA Server ✔
+
+Production ✔
+
+Cloud ✔
+
+No surprises.
+
+
+
+
+
+
+
+
+docker image --help
+docker container --help
+docker run --help
+
+docker run -it ubuntu (with the meaning of -it)
+
+- You can't use Docker desktop or the Docker ui everywhere that's why you should remember all the important commands of Docker CLI
+- You can just type Docker in the terminal and press enter then you can see all the common commands with all other comments also
+
+docker ps -a
+docker images
+docker image --help
+docker container --help
+docker pull image_name (it's pulling images from https://hub.docker.com/)
+
+docker image rm image_name
+- if a container is using a specific image, then you can't remove that image
+- for that you have to remove the container first.
+docker container rm container_id
+- (you can get all container IDs using this command: docker ps -a)
+
+docker image prune
+
+docker container -it --name my_container_name image_name
+docker kill container_id
+
+- every image has an enterypoint
+
+docker image inspect image_name
+
+
+
+---------------------------------------
+
+
+
+
+How to create your custome Docker image?
+
+Create and using a Dockerfile to Containerize Node.js Applications?
+
+Creating Dockerfile ->
+- base image (examp: FROM ubuntu)
+- copy the source code to docker image (COPY index.js index.js)
+- install node.js in the machine (ubuntu) (RUN the_url)
+- WORKDIR the_path
+- RUN npm install
+
+Building the image ->
+- in terminal write and run this cmd: docker build -t my-app-name .
+- now you can run the docker image in CLI
+
+Final Dockerfile:
+---------------------->
+FROM ubuntu
+
+RUN.apt-get ·update
+RUN.apt.install .- y.curl
+RUN.curl .- sL.https://deb.nodesource.com/setup_20.x .- o/tmp/nodesource_setup.sh
+RUN.bash /tmp/nodesource_setup. sh
+RUN.apt .install .- y.nodejs
+
+# Copying the source code to docker image
+COPY index.js /home/app/index. js
+COPY package-lock. json /home/app/package-lock. json
+COPY package. json /home/app/package. json
+
+WORKDIR /home/app/
+
+RUN npm install
+<------------------------
+
+
+
+How to optimize the Docker Image size for speed and performance?
+- you can go to the Docker hub and search node
+- then you can filter any node version (let's take 20)
+- then you will find many results like alpine, or others...
+- you can use that instead of writing from the ubuntu (like in the beginning of the Docker file, you can write: FROM node:20.17.0-alpine3.19)
+- So this will instal node version on an alpine machine not in our Ubuntu
+- It means you should always use as light base-image as you can
+- but if you use such kinda low size images, you will not find many commands (like ls, bash), because there are not that much required 
+
+- Previously when We were running the Docker image in a terminal then after that to start the server we had to write: "npm start" in the terminal. But if you want to do that automatically then you can write this in the Docker file:
+CMD ["npm", "start"]
+
+- All these lines we are writing in the Docker file are called: Layers
+- Docker caches these Layers
+- If you change at any line in the docker file the above part of that changed line will remain cast but that line and all lines below that will get update.
+- So according to our previous code in the Docker file you can see there is If you change any file or make any changes in the docker file at the end the np minister is running every time so what you can do is You can move Package Jason and the npm instal command to op To up so that it will only re run only if the package store json file change, otherwise it caches it.
+
+Final Dockerfile:
+---------------------->
+FROM node:20.17.0-alpine3.19
+
+WORKDIR /home/app/
+
+COPY package-lock. json /home/app/package-lock. json
+COPY package. json /home/app/package. json
+
+RUN npm install
+
+# Copying the source code to docker image
+COPY index.js /home/app/index. js
+
+CMD ["npm", "start"]
+<------------------------
+
+So while The Docker file you have to be very cautious about some points:
+- Which base image you are choosing
+- What is the order of your Layers
+- The Docker image has to be very low in size
+
+
+
+Okay now if you run that node server in terminal, you can see The server is running in the terminal but you can't that running in your browser (localhost:8000) ------ WHY?
+- Because that server is running in that specific container that is not running in your machine (Host machine) so localhost:8000 will not work here
+- To solve this issue we do ------> "PORT Mapping"
+- docker run -it -p 8000:8000 my-app
+- docker run -it -p 3000:8000 my-app (the 3000 is your machine's port that you're mapping to the container's PORT i.e 8000)
+- So in the command you care also do multiple PORT Mappings:
+    docker run -it -p 3000:8000 -p 3001:8020 -p 3040:8001 my-app
+
+- But lets say you have a lot of ports to map But doing it manually is not an optimized approach. You should do ---> auto PORT Mapping
+- To do auto PORT Mapping:
+    - First write this in the Dockerfile: EXPOSE 8000 3000 4020
+    - while runnnig in the terminal write: docker run -it -P my-app
+    - It automatically assigns your Exposed PORTs to Random PORTs
+    - You can see all those automatically assigned post in Docker Desktop Or by this cmd: docker ps
+
+-  docker run -it -P --rm my-app
+-  docker run -itd -P --rm my-app (run container in the background)
+
+
+
+Publishing Docker image to Docker Hub or Private registeries
+- Docker Hub is a "container registery" (official)
+- You can sign-in and simply go to the Prifile and create a new repository
+- build your image with the same name of the repository
+- in terminal:
+    docker build -t abhijeetpanigrahi/node-application .
+    docker login
+    docker push abhijeetpanigrahi/node-application
+or
+    docker tag my-app abhijeetpanigrahi/node-application
+    docker push abhijeetpanigrahi/node-application
+
+
+Building optimized Multi-Staged Docker Images for Production use
+- What is the need of it?
+- 
+
+New Docker optimized file 
+------------------------>
+FROM node:20-alpine3.19 as base
+
+# Stage 1: Build Stuff
+FROM base as builder
+
+WORKDIR /home/build
+
+COPY package *. json
+COPY tsconfig. json
+
+RUN npm install
+
+COPY src/ src/
+
+RUN.npm.run.build
+
+# Stage 2: Runner
+FROM base as runner
+
+WORKDIR /home/app
+
+COPY -- from=builder /home/build/dist dist/
+COPY -- from=builder /home/build/package *. json .
+
+RUN npm install -- omit=dev
+
+CMD [ "npm", "start" ]
+<---------------------------------
+
+- You Docker image doesnot have the Source code, so it become light weight.
+
+
+
+
+
+Security Best Practices for running Docker Containers 
+- Previously if anyone run that Docker container the person will get the admin access. So he can delete files
+- So we should somehow prevent running the "npm start" command as admin
+- write this before CMD ["npm", "start"]:
+
+    RUN addgroup -- system -- gid 1001 nodejs
+    RUN adduser -- system -uid 1001 nodejs
+
+    USER nodejs
+
+- You can also write env variables (like PORT number) while running the container in the terminal

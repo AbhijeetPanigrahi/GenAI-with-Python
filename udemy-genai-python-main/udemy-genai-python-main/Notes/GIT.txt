@@ -1,0 +1,57 @@
+- Differenence between GIT and GitHub?
+
+- What is a Version Control System?
+
+[What does this commands mean? When to use it? What are the important things to remember while using it? What other important/heavily used commands are there that I should rememeber]
+git status
+git init (one time per Project)
+git add
+Staging Area
+commit (check point)
+git push
+branch
+Master branch
+git lens plug-in
+git log
+git log --online
+Git configuration file
+git ignore
+git config --global user.name "Abhijeet Panigrahi"
+git config --global core.editor "code --wait"
+.gitconfig
+commit behind the scene
+git branch
+How to create multiple branches? And when and why should someone create it?
+git checkout another_branch_name
+git switch
+Head in .git folder (points to where the branch currently at)
+Git Merge
+git branch -d branch_name
+git checkout -b another_branch
+git tries best to resolve conflicts
+git diff
+how to read differences?
+git diff --staged
+git stash
+git stash pop
+git stash apply
+git restore filename
+
+Git rebase
+
+
+GitHub
+connecting to GitHub with SSH (available in the docs)
+Generating a new SSH Key and adding to the SSH agent
+
+git remote -v
+git remote add origin url
+git push -u origin main
+why is -u in git push -u origin main
+git clone <url>
+get pull
+
+
+
+Open source contribution
+Before writing a single line of code for your open source contribution talk to the people if their message Come early then Doing that contribution Otherwise don't do it

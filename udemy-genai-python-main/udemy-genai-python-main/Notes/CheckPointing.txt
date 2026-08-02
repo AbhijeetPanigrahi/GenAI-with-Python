@@ -1,0 +1,13 @@
+- The state you made previously was not persistent.
+-- It means when you re-run that application that state got deleted. 
+
+- So to solve this we need some mechanism so that we can store this state somewhere and use it again. And for this we need Checkpoints (search and read in Docs)
+https://docs.langchain.com/oss/python/langgraph/checkpointers
+
+- To store this states, we need some database - here we are using MongoDB
+-- you have to setup configure MongoDB locally 
+-- refer to \langgraph_learn\docker-compose.yml
+-- then make sure your Docker is running in background, and then run the yml file in vscode, then wait for sometime while Docker pulling this
+-- after the pulling/download complete, you can check that in Docker or by running this cmd: docker ps 
+-- Now Implementation
+-- cp chat.py chat_checkpoint.pyf

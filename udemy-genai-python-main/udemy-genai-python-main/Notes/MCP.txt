@@ -1,0 +1,49 @@
+MCP - Model Context Protocol
+––––––––––––––––––––––––––––>
+
+- Before MCP: What was the problem?
+
+An LLM is very good at reasoning, but it cannot directly interact with external tools or applications.
+For example, suppose you ask an AI: "Read my Gmail and summarize today's emails."
+The LLM doesn't have built-in access to Gmail. Someone has to connect Gmail to the AI.
+
+Imagine you want your AI assistant to work with:
+Gmail
+Slack
+GitHub
+Notion
+Google Drive
+PostgreSQL
+Stripe
+
+Without MCP, every integration had to be built separately.
+Each connection required:
+Different API
+Different authentication
+Different request format
+Different response format
+
+If you wanted to support 10 tools, you had to write 10 separate integrations.
+If another AI framework wanted to use those same tools, it had to write those integrations all over again.
+
+This created a huge amount of duplicated work.
+
+[There was no standard way for AI applications and tools to communicate.]
+
+
+- What is MCP?  [ https://modelcontextprotocol.io/docs/getting-started/intro ]
+
+MCP (Model Context Protocol) is an open standard that defines how AI models communicate with external tools, data sources, and applications.
+Instead of every tool inventing its own way of talking to an AI, MCP provides a common language.
+Using MCP, AI applications like Claude or ChatGPT can connect to data sources (e.g. local files, databases), tools (e.g. search engines, calculators) and workflows (e.g. specialized prompts)—enabling them to access key information and perform tasks.
+
+- MCP Architecture  [ docs available ]
+ 
+MCP follows a client-server architecture where an MCP host — an AI application like Claude Code or Claude Desktop — establishes connections to one or more MCP servers.
+
+-- The key participants in the MCP architecture are:
+---> MCP Host: The AI application that coordinates and manages one or multiple MCP clients
+---> MCP Client: A component that maintains a connection to an MCP server and obtains context from an MCP server for the MCP host to use
+---> MCP Server: A program that provides context to MCP clients
+
+For example: Visual Studio Code acts as an MCP host. When Visual Studio Code establishes a connection to an MCP server, such as the Sentry MCP server, the Visual Studio Code runtime instantiates an MCP client object that maintains the connection to the Sentry MCP server. When Visual Studio Code subsequently connects to another MCP server, such as the local filesystem server, the Visual Studio Code runtime instantiates an additional MCP client object to maintain this connection.

@@ -1,0 +1,50 @@
+------------------------> Docker Networking <-------------------------
+
+Docs: https://docs.docker.com/engine/network/
+
+What is this? how is this happening? and what is the need of this in production?
+
+Docker Drivers:
+
+- docker network
+- docker network ls
+
+- docker run -itd -rm --name==my-container busybox
+- docker network inspect bridge
+When you create a new container in your host machine, it will connect to the bridge network and has an ip address. And this container is connected to your host which has another ip address
+Let's say you create another container my-container2 in the same network bridge. Now my-container and my-container2 can talk with eachother by this cmd:
+- docker exec my-container2 ping 172.17.0.3 
+(172.17.0.3 is the ip address of my-container)
+
+
+
+Creating custom Docker Bridges for Network isolation
+
+- docker network create
+- docker network create milkiway  (name of the custom network: milkiway)
+- docker network ls
+- docker run -itd --network=milkiway --rm --name=batman busybox
+- docker run inspect milkiway
+- docker run -itd --network=milkiway --rm --name=spiderman busybox
+- docker run -itd --network=milkiway --rm --name=superman nginx
+
+Now we have three containers running in our custom network milkiway.
+
+Now can the spiderman container talk with my-container which is in the bridge network?
+- No (since they are in an isolated network)
+
+But in the "milkiway" Network Every container can talk with each other And they don't have to mention the ip address in the cmd, only name is sufficient, since in custom Network, there is an automatic DNS resolution Which automatically identifies the ip address.
+- docker exec spiderman ping superman
+
+You can connect containers from different Network dynamically using "connect" cmd
+- docker network connect milkiway my-container
+- docker inspect
+- docker exec spiderman ping my-container
+- docker network disconnect milkiway superman
+
+
+
+You can check other Docker Networking methods in Docs (like host, overlay, ipvlan, macvlan, none)
+
+
+

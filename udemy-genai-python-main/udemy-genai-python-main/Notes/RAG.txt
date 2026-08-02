@@ -1,0 +1,108 @@
+RAG: Retrieval augmented generation
+
+Problem Statement: 
+So let's say there are bunch of PDFS that you have. And you don't want to read all these PDFs,
+instead of that you Ask AI anything, any questions from the PDF. 
+But AI is not aware of that pdf because that is your personal context or external knowledge source, not publicly available. 
+ for that you have to provide that pdf As a context to the LLM Limited to the Context window.
+
+
+RAG - 2 phases
+- Indexing phase (privide the data)
+- Retrieval phase (chatting with data)
+
+
+
+Retrieval phase:
+
+
+Vector DBs: 
+- pinecode db
+- weaviate db
+- chroma db
+- Qdrant db (very light weight and easy to setup) - used in this course
+
+
+
+
+------------------------  Start Indexing phase  -----------------------
+
+How to setup Qdrant
+- install locally then run Docker
+- create a file inside 'rag' folder named: docker-copmose.yml
+- then in terminal run cmd: docker compose up
+- it will pull all the images
+- to run it in background run cmd: docker compose up -d
+
+
+LangChain:
+- While doing any type of Agentic AI tasks, you need to write several functions from 
+scratch. In this case LangChain comes into picture. They provide these functions/utility tools
+- setup:
+-- go to LangChain document loaders
+-- since we're making a pdf chatting system, we need to load and parse the pdf so use: pypdf
+
+- create index.py for Indexing
+- to load the file in pyhton prog. we need PyPDFLoader
+- when you do this: docs = loader.load() ---> docs is array of every page of that pdf (that you can iterate if you want)
+
+- next step is Chunking
+- search LangChain text splitter and install
+- use this utility: langchain_text_splitters
+- use: chunk_overlap
+
+- next step is Vector Embeddings
+- search LangChain OpenAi Embeddings and install
+- initialize the embedding_model
+- Now this embedding model needs to create embeddings for these chunks and store it in Vector DB
+- for this we need: 'bridge'
+- search LangChain Quadrant db and install
+- then create vector_store and store all the vectors in vector_store
+
+- you need OpenAi API key to run this
+
+
+after running the code, you can see all those vector embeddings in the localhost:6333
+
+
+-----------------------  end of Indexing phase  ----------------------
+
+
+-----------------------  start Retrieval phase  ----------------------
+
+- create chat.py
+- you need an embedding_model here also
+- now you need a connection with the vector database
+- take user input
+- now you need to do a similarity search. Now this will give you the relevant chunks from the vector DB That you put to the LLM
+- now make the API call (like you did before)
+
+-----------------------  end of Retrieval phase  ----------------------
+
+
+
+
+---- Scalable RAG ----
+
+The prev process is Synchronus. It will take time to just process and work with one file.
+So for production it's optimized yet.
+sync - It waits until the process is complete
+Async - It works in background and let users do whatever they want
+So we need Async process
+
+- To do this we use Queue (FIFO)
+-- we are using RQ (search: python RQ) - this uses Redis in backend and you have to setup Redis
+-- you can also use Valky (as a replacement of Redis) 
+-- create folder 'rag_queue'
+-- then similarly pull valkey and start the docker
+-- we'll create 2 files: 'client' and 'queues'
+-- in the 'client' folder, we do connection in the rq_client.py
+-- the worker.py inside queues folder is almost same as the chat.py with some modifications
+-- we're not going to run worker.py directly....it will run in a queue worker
+
+-- we'll create a FastAPI server and create a post/chat{message}
+-- here we enqueue a message to this queue
+-- then the processor function take the message from the queue, process the data and store it in Redis
+-- now create another route /result
+
+-- setup the FastAPI ----------  (doubt)

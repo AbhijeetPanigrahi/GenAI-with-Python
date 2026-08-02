@@ -1,0 +1,24 @@
+- Without Using the multi-processing and multi-threading,
+  we can manage multiple tasks by using ASYNC
+
+- Async def ---> It's a special function that can be paused
+  Await ---> Using this inside the async function we can pause until the result is ready
+  Asyncio ---> the built-in library
+  It's Faster
+
+- Event Loop:
+  - 3 areas 
+    - 1️⃣ Main Thread  → Runs code
+    - 2️⃣ Background   → Does slow work
+    - 3️⃣ Queue        → Waits to run
+  - Main Thread:
+    - This is where code really runs.
+      Only one thing at a time. No waiting allowed.
+  - Background (Waiting Area)
+    - This is where slow operations happen. These take time, so they are sent here.
+  - Queue 
+    - After background work is finished, the result is sent here.
+    - They are done waiting.
+    - Now they just wait for CPU.
+  - Flow: (Main Thread) → (Background) → (Queue) → (Main Thread)
+

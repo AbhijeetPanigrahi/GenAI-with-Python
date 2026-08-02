@@ -1,0 +1,28 @@
+- We can run LLM locally using OLLaMA
+- You can install it in your system (platform-dependent)
+  or use it in Docker
+
+- install Docker and start Docker engine
+
+- search for ollama docker (in google)
+- go to Docker Hub
+- Already made a ollama-data folder in D-drive
+- run: docker run ollama/ollama
+- then run the ollama server at port 11434
+- then you can use this ollama like a UI using --> Open WebUI
+- so in google search: Open WebUI docker
+- pull the image (I pulled the slim-version)
+-> docker pull ghcr.io/open-webui/open-webui:main-slim
+- then run that open-web-ui server in port 3000 (then wait for a while)
+-> docker run -d -p 3000:8080 -v D:\open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main-slim
+aff4b83fd45d96101e50e9d2a42b8ca26a9e89e98ad456eecf92775e313b19f4
+- You can see the UI in the localhost 3000
+
+docker ps
+
+- Initially there are no models, so we've to pull a model
+- in OI, click on profile icon --> admin panel --> settings --> model --> manage
+- you can choose any domain in the ollama website (by checking the size) - I used gemma
+- after downloading the model, you can select the model and start chatting
+- this chat is using your own system's CPU
+- You can see the stats in ollama in Docker

@@ -1,0 +1,44 @@
+- What was the problem?
+LLMs are stateless—they don't inherently remember previous conversations. During a chat, they only know what is included in their current context window. Since the context window has a fixed size, older parts of the conversation eventually get dropped. To overcome this limitation, we build a memory layer that stores important information outside the model and retrieves the relevant parts when needed, adding them back into the prompt.
+
+- Types of memory:
+-- 2 types
+--- Short-Term memory (Conversation Memory)
+--- Long-Term memory (Persistent Memory)
+    - Semantic
+    - Episodic
+    - Procedural
+
+
+- Short-Term memory
+-- Exists only during the current conversation
+-- Limited by the context window
+-- Doesn't survive a new chat (unless the application saves it)
+
+- Long-Term memory
+-- Stored in a database or vector database
+-- Persists across sessions
+-- Retrieved only when relevant
+
+- Episodic memory
+-- Stores past experiences.
+-- This is similar to how humans remember events.
+
+- Semantic memory
+-- Stores facts and knowledge.
+-- Humans also have semantic memory (general knowledge).
+
+
+- Mem0 setup with Python for AI memory layer
+-- Go to docs: https://docs.mem0.ai/open-source/python-quickstart
+-- install the mem0
+
+- Mem0 configuration with Python for Agets (using Qdrant DB for vectore store)
+-- https://docs.mem0.ai/open-source/configuration
+
+- Vectore db setup with Docker for memory
+-- create docker-compose.yml file again with same code
+-- next in terminal, run: docker compose up -d
+-- now to check, you can go to browser and search: localhost:[the port 6333]
+
+- then refer to: mem_agent\mem.py

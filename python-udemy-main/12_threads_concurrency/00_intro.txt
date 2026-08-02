@@ -1,0 +1,27 @@
+Concurrency: (Dealing with many tasks at once)
+- Structure and management of multiple tasks.
+- Concurrency means a system can handle multiple tasks in overlapping time, 
+  but not necessarily at the same exact moment.
+- You’re replying to emails while downloading a file:
+  You switch back and forth.
+  Only one thing at a time.
+  But progress happens on both.
+- (threading.Thread) and (asyncio)
+
+Parallelism: (Doing many tasks at once)
+- Executing multiple tasks simultaneously.
+- Parallelism means tasks are literally running at the same time, 
+  usually on multiple cores/processors.
+- You have two hands and type with both at once:
+  Both hands work at the same time.
+  Work finishes faster.
+- (multiprocessing.Process) and (concurrent.futures.ProcessPoolExecutor)
+
+
+
+Mutex (Mutually Exclusive Lock):
+- Solves the Race Condition (when two threads try to access same thing)
+- It ensures that only one thread can access the thing at one time
+
+
+When Thread is good/bad to use?

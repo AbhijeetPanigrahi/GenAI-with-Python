@@ -1,0 +1,29 @@
+VOICE AGENTS
+––––––––––––>
+
+- What is Conversational Voice Agents?
+Previously: text ----> LLM ----> text
+Now: Voice ----> LLM ----> Voice
+
+[ OpenAI voice agents docs ]: https://developers.openai.com/api/docs/guides/voice-agents
+
+- Implemented in 2 major ways:
+
+----> Chained Architecture
+Voice → STT → LLM → TTS → Voice
+- Pros: Easy to build and debug, Flexible, Widely used in production
+- Cons: Higher latency, Some speech characteristics (emotion, tone, pauses) may be lost after transcription
+
+----> Speech to Speech (s2s)
+Voice → Speech Model → Voice
+- Pros: Lower latency, Natural
+- Cons: More complex to train and deploy, Less modular than chained systems
+
+
+- Setting up STT for our Voice Agent
+-- Search "speech recognition python" and install speech recognition package
+-- refer voice_agent\main.py
+-- next setup OpenAI GPT completions (which take the text and reply a text)
+-- search OpenAI TTS or you can use ElevenLabs(where you can use your own voice)
+-- search for Streaming realtime audio (the async one)
+

@@ -1,0 +1,9 @@
+- What is FastAPI?
+
+
+- Go to docs
+- copy the cmd: pip install "fastapi[standard]"
+- start a venv and run: fastapi dev server.py
+- open the link using the given port (you can see json reponse)
+
+- what is pip freeze > requirement.txt

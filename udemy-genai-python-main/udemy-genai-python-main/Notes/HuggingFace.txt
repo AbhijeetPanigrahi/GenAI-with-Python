@@ -1,0 +1,3 @@
+- HuggingFace (HF) is the GitHub for the LLM models
+- Install HF CLI on your system
+- then choose the LLM model you want to use from HF 

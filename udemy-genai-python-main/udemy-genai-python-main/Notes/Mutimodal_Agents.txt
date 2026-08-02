@@ -1,0 +1,4 @@
+- Multimodal AI systems are not limited to take texts as inputs.
+  They can take multiple data types (or modalities) like texts, images, audio, video
+
+- Refer \image\main.txt

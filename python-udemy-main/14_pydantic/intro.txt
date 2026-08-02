@@ -1,0 +1,52 @@
+start venv - to run venv: .\venv\Scripts\Activate.ps1
+exit venv - deactivate
+
+
+Pydantic: it allows you to stopping the errors of data interchangability of it's type.
+
+> Use of Pydantic:
+- Data Validation
+-- Data parsing and Validation
+-- API development
+-- config management
+-- Data serialization
+
+
+> How to use:
+- (from pydatic import BaseModel)
+- Type Annotations & set sensible default
+- Model init (unpack the dict, like **input_data) 
+
+> We use typing sometimes:
+- (from typing import List, Dict, Optional)
+
+
+> Field 
+- from python import BaseModel, Field
+- Field() is used to add extra information and validation rules to model fields.
+- ... means required
+- check file: employee_model.py
+
+
+> @field_validator and @model_validator
+- these are used for custom validation logic that goes beyond simple Field() constraints.
+
+> Computed Property
+- @computed_field
+  @property
+- a computed property (called a computed field) is used to create a derived value that:
+  is calculated from other fields
+
+
+> Nested Models
+- a Nested Model means one model is used as a field inside another model.
+  It’s how you represent structured / hierarchical data (JSON inside JSON).
+
+> Self-reference Models
+- a self-referencing model is a model that refers to itself.
+  This is used for recursive / hierarchical data like trees, comments, categories, org charts, etc.
+
+
+> serialization
+- To simplify the model to JSON or XML format 
+- model.model_dump, model.model_dump_json

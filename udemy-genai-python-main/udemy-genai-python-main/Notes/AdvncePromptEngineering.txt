@@ -1,0 +1,14 @@
+Promting Types
+-----------------
+- System Prompt: Sets rules, behavior, or background instructions that guide the model before any user prompt.
+- Zero-shot Prompting: The model performs a task directly without seeing any examples.
+- Few-shot Prompting: The model is shown a small number of examples to learn how to respond.
+- Chain-of-Thought Prompting: The model is encouraged to explain its reasoning step by step before giving the final answer.
+- Persona-based Prompting: The model is instructed to respond as a specific role, character, or personality.
+
+
+Prompt Serialization Styles
+---------------
+- Alpaca Prompting, ChatML Prompting (ChatGPT, Gemini), INST Format (LLaMA-2)
+
+

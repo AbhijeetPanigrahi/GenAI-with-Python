@@ -1,0 +1,39 @@
+------------------------> Docker Volume <-------------------------
+(Docs available)
+
+
+Let's say you have some data in your host machine. Can you connect it to a specific Docker container?
+
+Yes, you can. 
+This is called: Attaching Host machine Volumes to Docker containers for Data sharing.
+
+Host: /Download/my-data (write the full path in cmd)
+Docker Container: /home/ubuntu/abhijeet
+
+Here if you mount your host to the Docker container, it means if you make any changes in the darker container it will reflect on the host path.
+Even if you delete that container the data you made in that container will still available in the Host.
+
+
+in cmd, -v means Volume Mounting
+
+- docker run -it --rm -v /Users/abhijeet/Downloads/my-data:/home/ubuntu/abhijeet ubuntu
+(Now you can control your host directory from docker image)
+
+How can you check?
+
+
+Creating custom Docker volume
+------------------------------------>
+
+- docker volume
+- docker volume create custom_data
+- docker volume ls
+- docker run -it --rm -v custom_data:/server busybox
+    - ls 
+    - cd server
+    - cat >> busybox.txt
+        - this is a busybox file
+- ctrl+c
+You can check this in the docker desktop in Volumes section
+
+

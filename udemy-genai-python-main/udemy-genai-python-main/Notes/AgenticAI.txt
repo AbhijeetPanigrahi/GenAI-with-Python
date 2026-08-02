@@ -1,0 +1,13 @@
+- LLMs with Tools are called Agents
+
+- Like if you use the open API or Gemini api 
+and ask the ai to give the current weather data of a city,
+then it can't give you the current data because the pretrained model are not Good for the current value 
+In such situation you can just bring another open api (like weatherAPI) and make it as a function 
+and attach it to the Your AI api function using COI (chain of thoughts) 
+then you can use it as a agent and can give real-time weather data
+
+- enforce Structured Output with Pydantic (type-safety)
+
+- CLI coding Agent (like cursor CLI)
+-- use os module and make a function to use it to run command on your instruction to AI

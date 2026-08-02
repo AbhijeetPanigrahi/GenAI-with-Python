@@ -1,0 +1,41 @@
+- Why do we need Graph as a Memory?
+-- When building AI applications, we often need to store information beyond the LLM's context window. There are different ways to store memory.
+
+--> Vector Memory (Embeddings)
+Vector databases store information as embeddings.
+----Strengths
+- Excellent for semantic similarity
+- Handles natural language well
+- Great for RAG
+----Limitation
+- Vectors do not explicitly represent relationships.
+
+--> Graph Memory
+Graph memory stores both:
+Entities (nodes)
+Relationships (edges)
+- Ideal for knowledge graphs, recommendation systems, and agent memory
+
+
+- How to store these Graphs?
+-- We have some special Graph databases (like neo4j, kuzu)
+-- neo4j is highly scalable 
+
+- neo4j Set-up
+-- We can set up neo4j with Docker or with cloud instance
+-- neo4j is very heavy. 
+-- Log into the neo4j account and create one instance store the username and the password in the .env file
+-- next do the connection
+-- click on Connect --> Query
+[ You've to use Cypher Queries to talk to the databases ]
+-- In the neo4j instance, you can see there is a section to describe cypher queries
+-- You can generate cypher queries using charges ChatGPT and create the graph
+-- Now We have to connect this to our python environment
+-- copy the connectin URI and paste it in the .env file
+-- also add some congigurations in the mem.py where we did all congigurations (graph_store)
+-- now your memory supports this neo4j
+
+- Test the Graph Memory implementation
+-- run the mem.py
+-- You may face an error Which says To install some package so install it
+-- Now you can just chat in the terminal and you can see the Knowledge Graphs being gnenerated in the neo4j instance alongside.
