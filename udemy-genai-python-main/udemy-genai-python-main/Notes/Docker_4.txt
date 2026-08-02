@@ -1,0 +1,83 @@
+------------------------> Docker Compose <-------------------------
+
+Docs: https://docs.docker.com/compose/
+
+What is the need of Docker Compose? What problem does this solve?
+
+When should I use Docker Compose? In production where it is used?
+
+Difference b/w normal Docker and Docker Compose
+
+dockerfile vs docker-compose.yml
+
+
+
+- create a file------>  docker-compose.yml
+- write the configurations for an ecommerce website made of typscript and using services like postgres and redis
+- after writing the configurations in the file, run it in terminal ---> docker compose up
+- to cancel everything run ---> docker compose down
+- for this configurations, you have to do port mapping, since even though the redis and postgres running in the same network but the Node.js is running in your host network
+
+
+
+Networking in Compose
+----------------------->
+
+very important points to know and keep in mind about Networking in compose (reference is the documentation of Docker)
+
+- when you run docker compose up, following things happen:
+    - A network called myapp_default is created.
+    - A container is created using web's configuration. It joins myapp_default under the name web.
+    - A container is created using db's configuration. It joins myapp_default under the name db.
+
+ The web service can connect to the database at postgres://db:5432. From the host machine, the same database is accessible at postgres://localhost:8001 if your container is running locally.
+
+You can even create your own network in the file
+
+
+
+
+Volume Mounting in Compose
+----------------------------->
+
+
+
+
+
+
+
+
+
+Final docker-compose.yml file:
+
+name: e-commerce
+
+services:
+
+backend:
+build:
+
+context:
+dockerfile: Dockerfile
+container_name: backend
+ports:
+"8000:8000"
+
+db:
+image: postgres: 16
+container_name: postgres
+environment:
+POSTGRES_PASSWORD: postgres
+POSTGRES_USER: postgres
+POSTGRES_DB: postgres
+ports:
+- "5431:5432"
+
+
+redis:
+image: redis:7-alpine
+container_name: redis
+ports:
+- "6379: 6379"
+
+

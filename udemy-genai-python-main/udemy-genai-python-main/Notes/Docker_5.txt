@@ -1,0 +1,44 @@
+------------------------> Docker Orchestration <-------------------------
+
+What is the actual problem in deploying your software in a normal way like by creating multiple containers and manually manage it depending on the workload?
+
+
+What is Docker Orchestration?
+
+
+What are the softwares to do all these Docker Orchestration automatically?
+
+
+using AWS
+
+
+Creating an AWS account
+------------------------>
+
+- set-up your AWS account
+- then link you AWS account to your machine
+- first install AWS CLI (go to docs and follow the steps)
+- then just check in terminal: aws --version
+- Now you have to configure you AWS CLI to connect to your AWS account
+- For that you've to create an AWS user
+    - in aws app, search IAM 
+    - go to users ––> create user
+    - don't select any access to console
+    - select: Attach policies directly
+    - select: AdministratorAccess
+    - then next then create user
+    - click on the username
+    - go to security credentials
+    - Search for the "access key" and create new access key 
+    - copy that access key
+- Back to terminal and write cmd: aws configure
+- It will ask the access key ID: (paste)
+- Then it will ask you the secret access key: (paste)
+- give the location you're nearer to (ap-south-1)
+- Default output: json
+- Done
+
+(it will just create two files configure and credentials in aws folder)
+
+- aws iam get-user
+
