@@ -12,8 +12,10 @@ What are the softwares to do all these Docker Orchestration automatically?
 using AWS
 
 
-Creating an AWS account
------------------------->
+Creating and Configuring an AWS account  (for ECS deployment)
+---------------------------------------->
+
+(ECS stands for Amazon Elastic Container Service, a fully managed container orchestration tool. It helps you run, stop, and manage app containers (like Docker) easily on the cloud)
 
 - set-up your AWS account
 - then link you AWS account to your machine
@@ -41,4 +43,133 @@ Creating an AWS account
 (it will just create two files configure and credentials in aws folder)
 
 - aws iam get-user
+
+
+
+
+Setting up Amazon ECR to push Docker Images
+-------------------------------------------->
+
+ECR: Elastic Container Registry (it's like Docker Hub) is a fully managed AWS service used to store, manage, and deploy container images and Open Container Initiative (OCI) artifacts.
+
+- search ECR in aws application
+- select location Mumbai
+- go to repositories ---> create new repository ---> name it ---> keep everything same and create
+- now build the image 
+    index.js:
+        const express = require("express");
+
+        const PORT = process.env.PORT ? +process.env.PORT : 8000;
+
+        const app = express();
+
+        app.get("/", (req, res) =>{
+        return res. json({
+        status: "Success",
+        message: "Hello from express server",
+        });
+        });
+
+        app. listen(PORT, () => console. log('Server started on PORT ${PORT}'));
+
+    Dockerfile:
+        # Base Image
+        FROM node:20.17.0-alpine3.19
+
+        WORKDIR /home/app/
+
+        COPY package *. json .
+        RUN npm install
+
+        # Copying the source code to docker image
+        COPY index.js index.js
+        I
+        COPY Dockerfile Dockerfile
+
+        ENV PORT=8000
+        EXPOSE 8000
+
+        CMD [ "npm", "start" ]
+    
+    run cmd ----> docker build -t backend .
+    to check run cmd ----> docker images
+
+- now push the image to ECR
+- in application, you can click "View Push Commands"
+- now login with the Commands
+- next tag your image and push
+- Done
+
+
+
+Launching and configuring ECS Clusters (to run docker images)
+---------------------------------------->
+
+ECS Clusters: a logical grouping of tasks, services, and compute capacity (like Production, Testing, etc)
+
+Inside Clusters, you have multiple Services (like API, Queue Condumers, Cron jobs, etc)
+
+These Services pull images from ECR
+
+Next how the orchestration works?
+
+
+- search ECS in the application, and create new Clusters
+- Which option should I choose and when in the Infrastructure section? (AWS Farget or EC2)
+- select use monitering
+
+in this course, there was a diagram of AWS Cloud Architecture for ECR, ECS, Services, ELB, Load Balancer and CloudFront
+(I didn't understand this diagram, please explain)
+
+
+
+Defining ECS tasks and Creating taks definition for container execution
+------------------------------------------------------------------------>
+
+- create a Task definition in the application
+    Task definition are the set of rules (it contains: Which Image from Where to pull)
+- click: create new Task
+- name the task (let's name: api-task)
+- scroll down and name the container: api
+- in the Image URI section: Go to the ECR repo and copy the uri and paste here
+- give PORT 8000
+- there is an option called: HealthCheck (What is this?)
+- for this HealthCheck, write a script in the index.js file and push:-------> 
+    app.get("/health", (req, res) => res.json({message: "I am healthy"}))
+- Then click the info in the HealthCheck section and 
+    in the Command: CMD-SHELL, curl -f http://localhost:8000/health || exit 1
+- there is an interval
+(so what is this please explain HealthCheck with interval)
+- click create
+- Task definition Done
+
+
+
+Create Services
+----------------->
+
+- Scroll down and you'll find A section called services click on that
+- Click on create service
+- Select Launch type
+- in the Family section: select api-task
+- service name: api
+- Desired tasks: 2
+- In the load balancer type:  select application load balancing 
+- give load-balancer a name: api-load-balancer
+- Go to the Service auto Scaling:
+    select min container: 2 and max: 5
+- Policy: AvgCPU
+  ECS service metic: CPU utilization
+  target: 70
+- click Create
+
+(So what this service is doing internally )
+
+
+Then What?
+
+
+
+Cleaning up ECS and ECR resources to avoid unnecessary billing
+--------------------------------------------------------------->
 
