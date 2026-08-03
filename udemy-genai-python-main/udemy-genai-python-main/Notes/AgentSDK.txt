@@ -1,0 +1,13 @@
+-----------------------> OpenAI Agent SDK <----------------------------
+
+
+What does guardrails mean? What are Guardrails while building an Agent?
+
+Previously we were doing everything manually to make an Agent, But using OpenAI Agent sdk we can do this With few lines of code
+
+- Go to docs (https://developers.openai.com/api/docs/guides/agents/quickstart)
+- copy and paste the installation cmd
+- Create Hello World Agent 
+- Agent with Hosted Tools (You can refer the docs)
+- Function tools in Agent SDK
+- Agent as tools
